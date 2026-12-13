@@ -1,0 +1,53 @@
+/* Extend native DocC only where mathematical long-form reading needs it. */
+.content p, .content li { line-height: 1.85; }
+.physics-math-inline { font-size: 1em; }
+.physics-math-inline.physics-math-wide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  overscroll-behavior-x: contain;
+}
+.physics-math-display {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 1em .25em .5em;
+  margin: 1em 0;
+  overscroll-behavior-x: contain;
+}
+.physics-math-display mjx-container[jax="CHTML"][display="true"] {
+  margin: .5em 0;
+}
+.physics-copy-math {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-secondary-label, #6e6e73);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+}
+.physics-math-display:hover .physics-copy-math,
+.physics-copy-math:focus-visible { opacity: 1; }
+.physics-copy-math:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+.content h6 {
+  font-size: .82em;
+  font-weight: 400;
+  text-align: end;
+  margin-bottom: -.25em;
+  color: var(--color-secondary-label, #6e6e73);
+  scroll-margin-top: 6rem;
+}
+.content img[src*="/field-ch"] {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+@media (hover: none) { .physics-copy-math { opacity: .75; } }
