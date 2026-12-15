@@ -45,10 +45,23 @@
   scroll-margin-top: 6rem;
 }
 .content img[src*="/field-ch"],
-.content img[src*="/quantum-ch"] {
+.content img[src*="/quantum-ch"],
+.content img[src*="/mechanics-ch"],
+.content img[src*="/statistical-ch"] {
   background: #fff;
   border-radius: 8px;
   max-width: 100%;
   height: auto;
 }
 @media (hover: none) { .physics-copy-math { opacity: .75; } }
+
+.physics-diagram-link { display: inline-block; max-width: 100%; cursor: zoom-in; }
+.physics-diagram-link:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; }
+.physics-diagram-link::after {
+  content: '查看原图 ↗';
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}

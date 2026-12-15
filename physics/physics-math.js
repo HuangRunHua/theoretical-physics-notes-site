@@ -40,6 +40,24 @@
     return container;
   }
 
+  function linkOriginalDiagrams() {
+    for (const img of document.querySelectorAll('.content img[src*="/mechanics-ch"], .content img[src*="/statistical-ch"]')) {
+      if (img.closest('a')) continue;
+      const picture = img.closest('picture') || img;
+      const link = document.createElement('a');
+      link.className = 'physics-diagram-link';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', '在新标签页查看原尺寸图片：' + img.alt);
+      link.title = '查看原尺寸图片';
+      const update = () => { link.href = img.currentSrc || img.src; };
+      update();
+      img.addEventListener('load', update);
+      picture.replaceWith(link);
+      link.append(picture);
+    }
+  }
+
   async function render() {
     if (!window.MathJax?.startup?.promise) return;
     await MathJax.startup.promise;
@@ -95,6 +113,7 @@
       }
     }
     fitInlineMath();
+    linkOriginalDiagrams();
     contentSizeObserver.disconnect();
     for (const content of document.querySelectorAll('.content')) {
       if (content.querySelector('.physics-math-inline')) contentSizeObserver.observe(content);
