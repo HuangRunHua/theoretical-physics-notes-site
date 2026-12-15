@@ -5,7 +5,7 @@ window.MathJax = {
     displayMath: [['\\[', '\\]']],
     tags: 'none',
     // Match the operator declared in classical-field/note.tex.
-    macros: { arcsinh: '\\operatorname{arcsinh}' },
+    macros: { arcsinh: '\\operatorname{arcsinh}', bm: ['\\boldsymbol{#1}', 1] },
   },
   chtml: {
     fontURL: new URL('vendor/mathjax/output/chtml/fonts/woff-v2', document.currentScript.src).href,

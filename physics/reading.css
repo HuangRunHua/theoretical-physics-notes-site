@@ -44,7 +44,8 @@
   color: var(--color-secondary-label, #6e6e73);
   scroll-margin-top: 6rem;
 }
-.content img[src*="/field-ch"] {
+.content img[src*="/field-ch"],
+.content img[src*="/quantum-ch"] {
   background: #fff;
   border-radius: 8px;
   max-width: 100%;
